@@ -1,0 +1,21 @@
+# Server Configuration
+server.port=8080
+spring.thymeleaf.cache=false
+
+# RMI Configuration
+rmi.server.hostname=localhost
+rmi.server.port=1099
+rmi.barrel.ports=1099,1100
+
+# OpenAI / OpenRouter API
+# Para usar a OpenAI diretamente:
+#   openai.api.url=https://api.openai.com/v1/chat/completions
+# Para usar o OpenRouter (tem modelos gratuitos):
+#   openai.api.url=https://openrouter.ai/api/v1/chat/completions
+openai.api.url=https://api.openai.com/v1/chat/completions
+openai.api.key=your-api-key-here
+hackernews.api.url=https://hacker-news.firebaseio.com/v0/
+
+# Expõe stack-trace e mensagem de erro no corpo JSON
+server.error.include-stacktrace=always
+server.error.include-message=always

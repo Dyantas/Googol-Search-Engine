@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Googol Search</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <h1>Googol Search</h1>
+  <form th:action="@{/search/results}" method="get">
+    <input type="text" name="query" placeholder="Digite os termos de pesquisa" required>
+    <button type="submit">Pesquisar</button>
+  </form>
+
+  <!-- Formulário corrigido para indexar URL -->
+  <form th:action="@{/search/index-url}" method="post" style="margin-top:1em;">
+    <input type="url" name="url" placeholder="Digite o URL para indexar" required>
+    <button type="submit">Indexar URL</button>
+  </form>
+</body>
+</html>

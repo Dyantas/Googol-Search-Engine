@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Googol Search</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <h1>Googol Search</h1>
+
+  <!-- Pesquisa -->
+  <form th:action="@{/search/results}" method="get">
+    <input type="text" name="query" placeholder="Digite os termos de pesquisa" required />
+    <button type="submit">Pesquisar</button>
+  </form>
+
+
+  <!-- Formulário para indexar uma URL qualquer -->
+  <form th:action="@{/search/index-url}" method="post" style="margin-top:1em;">
+    <input type="text" name="url"
+         placeholder="Digite a URL para indexar" required>
+    <button type="submit">Indexar URL</button>
+  </form>
+
+  <!-- Mensagens de sucesso/erro -->
+  <div th:if="${message}" th:text="${message}" class="success"></div>
+  <div th:if="${error}"   th:text="${error}"   class="error"></div>
+
+  <!-- Resultados da pesquisa -->
+  <div th:if="${results}">
+    <h2 th:if="${#lists.isEmpty(results)}">
+      URL "<span th:text="${query}"></span>" indexado com sucesso. Pesquise por uma palavra na caixa de Pesquisa.
+    </h2>
+    <ul th:unless="${#lists.isEmpty(results)}">
+      <li th:each="result : ${results}">
+        <h3>
+          <a th:href="${result.url}" th:text="${result.title}"></a>
+        </h3>
+        <p th:text="${result.snippet}"></p>
+      </li>
+    </ul>
+
+    <!-- Análise dos resultados gerada por IA (OpenAI) -->
+    <div th:if="${analysis != null and !#strings.isEmpty(analysis)}"
+         th:unless="${#lists.isEmpty(results)}"
+         class="ai-analysis">
+      <h3>Análise IA dos resultados</h3>
+      <p th:text="${analysis}"></p>
+    </div>
+
+    <!-- Paginação -->
+    <div class="pagination">
+      <a th:if="${page > 0}"
+         th:href="@{/search/results(query=${query}, page=${page - 1})}">
+        ← Anterior
+      </a>
+      <a th:if="${results.size() == 10}"
+         th:href="@{/search/results(query=${query}, page=${page + 1})}">
+        Próximo →
+      </a>
+    </div>
+  </div>
+
+  <!-- Link para voltar ao formulário vazio -->
+  <p><a th:href="@{/search}">Nova pesquisa</a></p>
+</body>
+</html>
